@@ -13,8 +13,8 @@ const Login = () => {
   const [password, setPassword] = useState('')
 
   const navigate = useNavigate()
-  const { backendUrl, token, setToken } = useContext(AppContext)
-
+const { backendUrl: contextBackendUrl, token, setToken } = useContext(AppContext)
+const backendUrl = contextBackendUrl || "http://localhost:4000"
   const onSubmitHandler = async (event) => {
     event.preventDefault();
 
